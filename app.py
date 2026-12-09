@@ -1,14 +1,20 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
+import os
 import sqlite3
+import tempfile
 from pathlib import Path
 from typing import Any, Iterator
 
 from flask import Flask, jsonify, request, send_from_directory
 
 app = Flask(__name__, static_folder='static', static_url_path='/static')
-DB_PATH = Path(__file__).with_name('demo.db')
+DB_PATH = (
+    Path(tempfile.gettempdir()) / 'kubeguard_demo.db'
+    if os.environ.get('VERCEL')
+    else Path(__file__).with_name('demo.db')
+)
 
 SAMPLE_PODS = [
     (
