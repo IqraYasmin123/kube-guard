@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KubeGuard • Context-Aware Threat Detection &amp; Response</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4 L56 16 V34 C56 47 45 56 32 60 C19 56 8 47 8 34 V16 Z' fill='url(%23g)'/%3E%3Cpath d='M32 14 L46 21 V33 C46 41 40 47 32 50 C24 47 18 41 18 33 V21 Z' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M26 32 L30.5 36.5 L39 27.5' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="kg-grad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8b5cf6" />
+                  <stop offset="55%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+                <linearGradient id="kg-inner" x1="14" y1="12" x2="34" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.85" />
+                </linearGradient>
+              </defs>
+              <!-- Outer Kubernetes-style Hexagonal Shield -->
+              <path
+                d="M24 3L42 12.5V26.5C42 36.2 34.3 42.6 24 45.5C13.7 42.6 6 36.2 6 26.5V12.5L24 3Z"
+                fill="url(#kg-grad)"
+              />
+              <path
+                d="M24 3L42 12.5V26.5C42 36.2 34.3 42.6 24 45.5C13.7 42.6 6 36.2 6 26.5V12.5L24 3Z"
+                stroke="rgba(255,255,255,0.35)"
+                stroke-width="1.2"
+              />
+              <!-- Inner Hexagon Frame -->
+              <path
+                d="M24 10.5L35.5 16.8V26.2C35.5 32.4 30.6 36.8 24 38.8C17.4 36.8 12.5 32.4 12.5 26.2V16.8L24 10.5Z"
+                fill="rgba(6, 9, 20, 0.28)"
+                stroke="url(#kg-inner)"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <!-- Guard Node & Check Crest -->
+              <circle cx="24" cy="18.5" r="2.2" fill="#22d3ee" />
+              <path
+                d="M19 25.5L22.5 29L29.5 22"
+                stroke="#ffffff"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1>KubeGuard</h1>
+            <span>GitOps K8s Security</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="nav"></nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-section-label">Lab Simulator</div>
+          <button class="btn btn-sm" onclick="simulateScenario('cryptojacker')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Inject Cryptojacker
+          </button>
+          <button class="btn btn-sm" onclick="simulateScenario('drift')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+            Simulate Image Drift
+          </button>
+          <button class="btn btn-sm btn-ghost" onclick="confirmReset()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Reset Demo Baseline
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-title">
+            <h2 id="page-title">Dashboard</h2>
+            <div class="topbar-subtitle" id="page-subtitle">
+              Context-Aware Threat Detection &amp; Response
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <span class="lab-pill">
+              <span class="lab-dot"></span>
+              Local Lab • Simulated Telemetry
+            </span>
+          </div>
+        </header>
+
+        <main class="content" id="content"></main>
+      </div>
+    </div>
+
+    <div
+      id="modal-backdrop"
+      class="modal-backdrop"
+      onclick="if (event.target === this) closeModal()"
+    >
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3 id="modal-title">Modal</h3>
+          <button class="btn btn-sm btn-ghost" onclick="closeModal()" aria-label="Close">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="modal-body"></div>
+        <div class="modal-footer" id="modal-footer"></div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
